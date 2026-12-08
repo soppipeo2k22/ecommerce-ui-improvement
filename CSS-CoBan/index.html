@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSS Cơ Bản | Hồ Thu Hằng - 88232020201</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      line-height: 1.65;
+      margin: 0;
+      padding: 28px 16px 50px;
+      background: linear-gradient(145deg, #fff0f5 0%, #ffd6e7 50%, #ffe8f0 100%);
+      color: #3d1c2a;
+      min-height: 100vh;
+    }
+
+    /* Tuyết rơi nhẹ */
+    .snow-box {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .flake {
+      position: absolute;
+      top: -20px;
+      color: #fff;
+      text-shadow: 0 0 6px rgba(231, 84, 128, 0.5);
+      animation: snowFall linear infinite;
+    }
+
+    @keyframes snowFall {
+      to {
+        transform: translateY(105vh) rotate(360deg);
+      }
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 32px;
+      border-radius: 22px;
+      border: 2px solid #f8bbd0;
+      box-shadow: 0 12px 30px rgba(214, 51, 108, 0.14);
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ffe6f0 0%, #ffd1e3 100%);
+      padding: 22px 24px;
+      border-radius: 16px;
+      border: 1px solid #f48fb1;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    header::after {
+      content: "🎄 ❄️ 🎅";
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 20px;
+    }
+
+    .badge-xmas {
+      display: inline-block;
+      background: linear-gradient(90deg, #d62839, #e75480);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    h1, h2 {
+      color: #ad1457;
+      margin-top: 0;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    header p {
+      margin: 4px 0;
+    }
+
+    .action-row {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .music-btn, .lab-link-btn {
+      border: none;
+      cursor: pointer;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .music-btn {
+      color: #fff;
+      background: linear-gradient(135deg, #e75480, #d62839);
+      box-shadow: 0 4px 12px rgba(231, 84, 128, 0.35);
+    }
+
+    .music-btn.active {
+      background: linear-gradient(135deg, #2d6a4f, #40916c);
+    }
+
+    .lab-link-btn {
+      color: #ad1457;
+      background: #ffffff;
+      border: 1.5px solid #f48fb1;
+    }
+
+    section {
+      margin-bottom: 24px;
+      padding: 22px;
+      border-radius: 16px;
+      background: #fff9fb;
+      border: 1px solid #f8bbd0;
+    }
+
+    section:last-child {
+      margin-bottom: 0;
+    }
+
+    .profile-card {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      background: #ffffff;
+      padding: 20px;
+      border-radius: 16px;
+      border: 1.5px solid #f48fb1;
+      box-shadow: 0 6px 18px rgba(231, 84, 128, 0.08);
+    }
+
+    .avatar {
+      width: 145px;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid #ff699b;
+      box-shadow: 0 0 0 4px #ffe3ec;
+      flex-shrink: 0;
+    }
+
+    .profile-info p {
+      margin: 6px 0;
+    }
+
+    .profile-info strong {
+      color: #ad1457;
+    }
+
+    code {
+      background: #fce4ec;
+      color: #ad1457;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+
+    ul.exercise-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 10px;
+    }
+
+    ul.exercise-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: #ffffff;
+      color: #ad1457;
+      text-decoration: none;
+      border-radius: 10px;
+      border: 1px solid #f48fb1;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    ul.exercise-list a::after {
+      content: "🎄";
+    }
+
+    ul.exercise-list a:hover {
+      background: linear-gradient(135deg, #ff85b3, #e75480);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 650px) {
+      .profile-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="snow-box" id="snowBox"></div>
+
+  <div class="container">
+    <header>
+      <span class="badge-xmas">❄️ MERRY CHRISTMAS • PORTFOLIO CSS CƠ BẢN 🎀</span>
+      <h1>CSS Cơ Bản – Tổng Hợp Thực Hành</h1>
+      <p><strong>Môn học:</strong> Phát triển ứng dụng TMĐT – UEH</p>
+      <p><strong>Giảng viên hướng dẫn:</strong> TS. Nguyễn Mạnh Tuấn</p>
+      <div class="action-row">
+        <button type="button" class="music-btn" id="musicBtn">🎵 Bật nhạc Noel</button>
+        <a href="Lab04/index.html" class="lab-link-btn">📂 Mở trang Lab04</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Thông tin sinh viên &amp; Giới thiệu</h2>
+      <div class="profile-card">
+        <img src="Lab04/images/avatar.jpg" alt="Ảnh đại diện Hồ Thu Hằng" class="avatar" />
+        <div class="profile-info">
+          <p><strong>Họ và tên:</strong> Hồ Thu Hằng</p>
+          <p><strong>Mã số sinh viên:</strong> 88232020201</p>
+          <p><strong>Lớp học phần:</strong> 26C3INF50902701</p>
+          <p><strong>Giới thiệu:</strong> Trang tổng hợp kết quả thực hành Lab 04 về CSS cơ bản, giúp truy cập nhanh từng bài tập từ Exercise 4.1 đến Exercise 4.13 và xem lại các kiến thức đã thực hành.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Tổng kết nội dung đã học</h2>
+      <p>Đã thực hành cách nhúng CSS (Inline, Embedded, External), các loại bộ chọn (tag, class, ID, attribute, pseudo-class, contextual), cơ chế Cascade và độ ưu tiên, CSS Reset cùng Box Model (<code>margin</code>, <code>border</code>, <code>padding</code>), xử lý nền và CSS Sprite (<code>background-position</code>), cũng như định dạng font chữ, kích thước chữ và đoạn văn phục vụ thiết kế giao diện website thương mại điện tử.</p>
+    </section>
+
+    <section>
+      <h2>3. Danh sách các Exercise (4.1 – 4.13)</h2>
+      <ul class="exercise-list">
+        <li><a href="Lab04/Exercise01/lab04-exercise01.html">Exercise 4.1 – Inline CSS</a></li>
+        <li><a href="Lab04/Exercise02/lab04-exercise02.html">Exercise 4.2 – Embedded CSS</a></li>
+        <li><a href="Lab04/Exercise03/lab04-exercise03.html">Exercise 4.3 – External CSS</a></li>
+        <li><a href="Lab04/Exercise04/lab04-exercise04.html">Exercise 4.4 – Selectors</a></li>
+        <li><a href="Lab04/Exercise05/lab04-exercise05.html">Exercise 4.5 – Selectors (Tiếp)</a></li>
+        <li><a href="Lab04/Exercise06/lab04-exercise06.html">Exercise 4.6 – Pseudo Selectors &amp; Lists</a></li>
+        <li><a href="Lab04/Exercise07/lab04-exercise07.html">Exercise 4.7 – Contextual Selectors</a></li>
+        <li><a href="Lab04/Exercise08/lab04-exercise08.html">Exercise 4.8 – CSS Cascade</a></li>
+        <li><a href="Lab04/Exercise09/lab04-exercise09.html">Exercise 4.9 – Box Model</a></li>
+        <li><a href="Lab04/Exercise10/lab04-exercise10.html">Exercise 4.10 – Background &amp; Sprite</a></li>
+        <li><a href="Lab04/Exercise11/lab04-exercise11.html">Exercise 4.11 – Font Sizes</a></li>
+        <li><a href="Lab04/Exercise12/lab04-exercise12.html">Exercise 4.12 – Typography</a></li>
+        <li><a href="Lab04/Exercise13/lab04-exercise13.html">Exercise 4.13 – Paragraphs</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    const snowBox = document.getElementById("snowBox");
+    for (let i = 0; i < 25; i++) {
+      const s = document.createElement("span");
+      s.className = "flake";
+      s.textContent = i % 2 === 0 ? "❄" : "❅";
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.fontSize = (12 + Math.random() * 14) + "px";
+      s.style.animationDuration = (6 + Math.random() * 7) + "s";
+      s.style.animationDelay = (-Math.random() * 7) + "s";
+      snowBox.appendChild(s);
+    }
+
+    const musicBtn = document.getElementById("musicBtn");
+    const freq = { C4: 261.6, D4: 293.7, E4: 329.6, F4: 349.2, G4: 392.0 };
+    const notes = [
+      ["E4", 0.4], ["E4", 0.4], ["E4", 0.8],
+      ["E4", 0.4], ["E4", 0.4], ["E4", 0.8],
+      ["E4", 0.4], ["G4", 0.4], ["C4", 0.6], ["D4", 0.2], ["E4", 1.2],
+      ["F4", 0.4], ["F4", 0.4], ["F4", 0.6], ["F4", 0.2],
+      ["F4", 0.4], ["E4", 0.4], ["E4", 0.4], ["E4", 0.2], ["E4", 0.2],
+      ["E4", 0.4], ["D4", 0.4], ["D4", 0.4], ["E4", 0.4], ["D4", 0.8], ["G4", 0.8]
+    ];
+    let ctx = null, playing = false, timer = null, idx = 0;
+
+    function playNext() {
+      if (!playing) return;
+      const [n, d] = notes[idx % notes.length];
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = freq[n];
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + d * 0.9);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + d);
+      idx++;
+      timer = setTimeout(playNext, d * 1000);
+    }
+
+    musicBtn.addEventListener("click", async () => {
+      if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+      if (ctx.state === "suspended") await ctx.resume();
+      playing = !playing;
+      if (playing) {
+        musicBtn.textContent = "⏸️ Tắt nhạc Noel";
+        musicBtn.classList.add("active");
+        playNext();
+      } else {
+        musicBtn.textContent = "🎵 Bật nhạc Noel";
+        musicBtn.classList.remove("active");
+        clearTimeout(timer);
+      }
+    });
+  </script>
+</body>
+</html>
