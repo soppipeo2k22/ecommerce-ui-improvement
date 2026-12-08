@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab 10 – JavaScript 3: jQuery | Winter &amp; Christmas Edition</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(244, 114, 182, 0.22) 0%, transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(56, 189, 248, 0.24) 0%, transparent 38%),
+        radial-gradient(circle at 82% 85%, rgba(34, 197, 94, 0.20) 0%, transparent 40%),
+        radial-gradient(circle at top, #1b3b5a 0%, #0d1f33 55%, #081320 100%);
+      color: #f8fafc;
+      padding: 40px 18px 60px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .garland {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 12px;
+      z-index: 20;
+      pointer-events: none;
+      background: rgba(8, 19, 32, 0.6);
+      backdrop-filter: blur(4px);
+    }
+
+    .bulb {
+      width: 11px;
+      height: 15px;
+      border-radius: 50% 50% 45% 45%;
+      position: relative;
+      animation: twinkle 1.8s infinite alternate ease-in-out;
+    }
+
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -4px;
+      left: 3px;
+      width: 5px;
+      height: 4px;
+      background: #334155;
+      border-radius: 2px;
+    }
+
+    .bulb:nth-child(4n+1) { background: #ef4444; box-shadow: 0 0 10px #ef4444; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #22c55e; box-shadow: 0 0 10px #22c55e; animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: #f472b6; box-shadow: 0 0 10px #f472b6; animation-delay: 0.8s; }
+    .bulb:nth-child(4n)   { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 1.2s; }
+
+    @keyframes twinkle {
+      0% { opacity: 0.45; transform: scale(0.92); }
+      100% { opacity: 1; transform: scale(1.08); }
+    }
+
+    .snowflakes {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -20px;
+      color: rgba(255, 255, 255, 0.85);
+      user-select: none;
+      animation: fall linear infinite;
+      text-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-20px) translateX(0) rotate(0deg); }
+      50% { transform: translateY(50vh) translateX(18px) rotate(180deg); }
+      100% { transform: translateY(105vh) translateX(-14px) rotate(360deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 5;
+      max-width: 840px;
+      margin: 16px auto 0;
+      background: rgba(15, 34, 54, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-top: 4px solid #ef4444;
+      border-radius: 16px;
+      padding: 28px 28px 32px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .header-badge {
+      display: inline-block;
+      background: linear-gradient(135deg, #dc2626, #db2777);
+      color: #fff8e7;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .home-link {
+      color: #7dd3fc;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .home-link:hover {
+      color: #f9a8d4;
+      text-decoration: underline;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.75rem;
+      color: #fff8e7;
+      text-shadow: 0 2px 10px rgba(56, 189, 248, 0.25);
+    }
+
+    p.subtitle {
+      margin: 0 0 24px;
+      color: #cbd5e1;
+      font-size: 0.98rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 12px;
+    }
+
+    .card {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.03));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-left: 4px solid #22c55e;
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+
+    .card:nth-child(4n+1) { border-left-color: #ef4444; }
+    .card:nth-child(4n+2) { border-left-color: #22c55e; }
+    .card:nth-child(4n+3) { border-left-color: #f472b6; }
+    .card:nth-child(4n)   { border-left-color: #38bdf8; }
+
+    .card:hover {
+      transform: translateX(4px);
+      border-color: rgba(244, 114, 182, 0.7);
+      background: rgba(255, 255, 255, 0.11);
+    }
+
+    .card-title {
+      font-weight: 600;
+      color: #fbcfe8;
+      font-size: 0.98rem;
+    }
+
+    .card-sub {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      margin-top: 3px;
+    }
+
+    .badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #86efac;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(134, 239, 172, 0.25);
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    footer {
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      text-align: center;
+      font-size: 0.88rem;
+      color: #94a3b8;
+    }
+
+    footer span {
+      color: #f9a8d4;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px 16px 24px;
+      }
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="garland" aria-hidden="true">
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  </div>
+
+  <div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
+
+  <main class="container">
+    <div class="top-nav">
+      <div class="header-badge">🎄 Winter &amp; Noel Edition • JavaScript Lab 10</div>
+      <a class="home-link" href="../index.html">&larr; Về trang chủ</a>
+    </div>
+
+    <h1>❄️ Lab 10 – JavaScript 3: jQuery</h1>
+    <p class="subtitle">Danh sách các bài walkthrough từ Exercise 10.1 đến Exercise 10.10 (khuyến nghị mở qua Live Server).</p>
+
+    <div class="grid">
+      <a class="card" href="Exercise01/lab10-walkthrough01.html">
+        <div>
+          <div class="card-title">Exercise 10.1 – Embedding jQuery</div>
+          <div class="card-sub">Exercise01/lab10-walkthrough01.html</div>
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="Exercise02/lab10-walkthrough01.html">
+        <div>
+          <div class="card-title">Exercise 10.2 – Basic Selectors</div>
+          <div class="card-sub">Exercise02/lab10-walkthrough01.html</div>
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="Exercise03/lab10-walkthrough03.html">
+        <div>
+          <div class="card-title">Exercise 10.3 – Advanced Selectors</div>
+          <div class="card-sub">Exercise03/lab10-walkthrough03.html</div>
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="Exercise04/lab10-walkthrough04.html">
+        <div>
+          <div class="card-title">Exercise 10.4 – jQuery Listeners</div>
+          <div class="card-sub">Exercise04/lab10-walkthrough04.html</div>
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="Exercise05/lab10-walkthrough05.html">
+        <div>
+          <div class="card-title">Exercise 10.5 – Inserting DOM Elements</div>
+          <div class="card-sub">Exercise05/lab10-walkthrough05.html</div>
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="Exercise06/lab10-walkthrough06.html">
+        <div>
+          <div class="card-title">Exercise 10.6 – Simple jQuery Animation</div>
+          <div class="card-sub">Exercise06/lab10-walkthrough06.html</div>
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="Exercise07/lab10-walkthrough07.html">
+        <div>
+          <div class="card-title">Exercise 10.7 – More jQuery Animation</div>
+          <div class="card-sub">Exercise07/lab10-walkthrough07.html</div>
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="Exercise08/lab10-walkthrough08.html">
+        <div>
+          <div class="card-title">Exercise 10.8 – Complex Animations</div>
+          <div class="card-sub">Exercise08/lab10-walkthrough08.html</div>
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="Exercise09/lab10-walkthrough09.html">
+        <div>
+          <div class="card-title">Exercise 10.9 – GET Requests</div>
+          <div class="card-sub">Exercise09/lab10-walkthrough09.html</div>
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+
+      <a class="card" href="Exercise10/lab10-walkthrough10.html">
+        <div>
+          <div class="card-title">Exercise 10.10 – jqXHR Handling</div>
+          <div class="card-sub">Exercise10/lab10-walkthrough10.html</div>
+        </div>
+        <span class="badge">Mở bài</span>
+      </a>
+    </div>
+
+    <footer>
+      <span>✦ Merry Christmas &amp; Happy Coding ✦</span> — Fundamentals of Web Development (Lab 10)
+    </footer>
+  </main>
+
+  <script>
+    (function createSnow() {
+      var container = document.getElementById("snowflakes");
+      var symbols = ["❄", "❅", "✦", "•"];
+      var total = 28;
+
+      for (var i = 0; i < total; i++) {
+        var flake = document.createElement("span");
+        flake.className = "snowflake";
+        flake.textContent = symbols[i % symbols.length];
+        flake.style.left = (Math.random() * 100) + "vw";
+        flake.style.fontSize = (10 + Math.random() * 12) + "px";
+        flake.style.opacity = (0.35 + Math.random() * 0.6).toFixed(2);
+        flake.style.animationDuration = (7 + Math.random() * 9) + "s";
+        flake.style.animationDelay = (-Math.random() * 10) + "s";
+        container.appendChild(flake);
+      }
+    })();
+  </script>
+</body>
+</html>
