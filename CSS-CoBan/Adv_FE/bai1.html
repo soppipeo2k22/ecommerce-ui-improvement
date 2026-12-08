@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img {
+            width: 100px;
+            transform: rotate(20deg);/ margin: 30px;
+            transition: width 2s ease 1s;
+        }
+
+
+        img:hover {
+            width: 200px;
+        }
+
+        div.at-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .at-item {
+            color: #3079ed;
+            font-weight: bold;
+            font-size: 3em;
+
+            animation-name: focus-in-contract;
+            animation-duration: 1s;
+            animation-timing-function: ease-out;
+            animation-delay: 0s;
+            animation-iteration-count: infinite;
+            animation-direction: alternate-reverse;
+            animation-fill-mode: forwards;
+
+            /* shorthand
+		animation: focus-in-contract 1s ease-out 0s infinite alternate-reverse forwards;*/
+        }
+
+        @keyframes focus-in-contract {
+
+            0% {
+                letter-spacing: 1em;
+                filter: blur(12px);
+                opacity: 0;
+            }
+
+            100% {
+                filter: blur(0);
+                opacity: 1;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+</head>
+
+<body>
+
+    <figure>
+        <img src="https://www.ueh.edu.vn/schools/college/images/logo/bit-header-logo.png" alt="Logo BIT UEH">
+        <figcaption>BIT</figcaption>
+    </figure>
+    <figure>
+        <img src="https://ueh.edu.vn/images/logo-header.png" alt="Logo BIT UEH">
+        <figcaption>BIT</figcaption>
+    </figure>
+    <div class='at-container'>
+        <div class="animate__animated animate__zoomOutUp animate__infinite">UEH_BIT
+        </div>
+</body>
+
+</html>
