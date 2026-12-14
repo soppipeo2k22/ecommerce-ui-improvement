@@ -1,0 +1,208 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - _88232020201_HoThuHang</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/_88232020201_HoThuHang.styles.css" asp-append-version="true" />
+    <style>
+        :root {
+            --xmas-crimson: #7f1522;
+            --xmas-pine: #0f3d2e;
+            --xmas-gold: #f5c542;
+            --xmas-cream: #fffaf0;
+        }
+
+        body {
+            background: radial-gradient(circle at top, #1b3b36 0%, #0d1f22 55%, #071114 100%);
+            color: var(--xmas-cream);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Dải đèn nháy Noel phía trên cùng */
+        .xmas-lights {
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                #ff4d6d 0 14px,
+                #ffd166 14px 28px,
+                #06d6a0 28px 42px,
+                #4cc9f0 42px 56px
+            );
+            box-shadow: 0 2px 12px rgba(245, 197, 66, 0.45);
+        }
+
+        /* Navbar phong cách lễ hội */
+        .xmas-navbar {
+            background: linear-gradient(90deg, rgba(127, 21, 34, 0.94), rgba(15, 61, 46, 0.94)) !important;
+            border-bottom: 2px solid rgba(245, 197, 66, 0.65) !important;
+            backdrop-filter: blur(8px);
+        }
+
+        .xmas-navbar .navbar-brand {
+            color: var(--xmas-gold) !important;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            text-shadow: 0 0 12px rgba(245, 197, 66, 0.35);
+        }
+
+        .xmas-navbar .nav-link {
+            color: #fff8e7 !important;
+            font-weight: 500;
+            transition: color 0.2s ease, transform 0.2s ease;
+        }
+
+        .xmas-navbar .nav-link:hover {
+            color: var(--xmas-gold) !important;
+            transform: translateY(-1px);
+        }
+
+        /* Khung nội dung chính */
+        .xmas-main-card {
+            background: rgba(255, 250, 240, 0.97);
+            color: #1e293b;
+            border-radius: 18px;
+            border: 1.5px solid rgba(245, 197, 66, 0.6);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(245, 197, 66, 0.14);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Footer lộng lẫy */
+        .xmas-footer {
+            background: linear-gradient(90deg, rgba(15, 61, 46, 0.95), rgba(127, 21, 34, 0.95)) !important;
+            color: #fff6dc !important;
+            border-top: 2px solid rgba(245, 197, 66, 0.7) !important;
+            position: relative;
+            z-index: 2;
+        }
+
+        .xmas-footer a {
+            color: var(--xmas-gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .xmas-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .xmas-badge {
+            color: var(--xmas-gold);
+            font-weight: 600;
+        }
+
+        /* Hiệu ứng tuyết rơi */
+        #snow-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 999;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -20px;
+            color: #ffffff;
+            text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+            user-select: none;
+            animation-name: snowfall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        @@keyframes snowfall {
+            0% {
+                transform: translate3d(0, -10vh, 0) rotate(0deg);
+            }
+            50% {
+                transform: translate3d(18px, 50vh, 0) rotate(180deg);
+            }
+            100% {
+                transform: translate3d(-14px, 108vh, 0) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="snow-container" aria-hidden="true"></div>
+    <div class="xmas-lights"></div>
+
+    <header>
+        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark xmas-navbar border-bottom box-shadow mb-3">
+            <div class="container-fluid">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">🎄 _88232020201_HoThuHang ✨</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                        aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                    <ul class="navbar-nav flex-grow-1">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Movies" asp-action="Index">Movies</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                        </li>
+                    </ul>
+                    <partial name="_LoginPartial" />
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container">
+        <main role="main" class="pb-3 xmas-main-card p-4 my-3">
+            @RenderBody()
+        </main>
+    </div>
+
+    <footer class="border-top footer xmas-footer py-3 mt-4">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <div>
+                <span class="xmas-badge">❄️ Merry Christmas!</span>
+                &copy; @DateTime.Now.Year – 88232020201 – Hồ Thu Hằng
+            </div>
+            <div>
+                <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script>
+        (function () {
+            const container = document.getElementById("snow-container");
+            if (!container) return;
+            const flakes = ["❄", "❅", "✦", "•"];
+            const count = 42;
+
+            for (let i = 0; i < count; i++) {
+                const flake = document.createElement("span");
+                flake.className = "snowflake";
+                flake.textContent = flakes[i % flakes.length];
+                flake.style.left = (Math.random() * 100) + "vw";
+                flake.style.fontSize = (10 + Math.random() * 14) + "px";
+                flake.style.opacity = (0.45 + Math.random() * 0.55).toFixed(2);
+                const duration = (7 + Math.random() * 9).toFixed(2);
+                const delay = (-Math.random() * 12).toFixed(2);
+                flake.style.animationDuration = duration + "s";
+                flake.style.animationDelay = delay + "s";
+                container.appendChild(flake);
+            }
+        })();
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

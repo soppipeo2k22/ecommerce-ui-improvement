@@ -1,0 +1,10 @@
+@model _88232020201_HoThuHang.Models.ShippingDetail
+@{
+    ViewBag.Title = "Hoàn tất đặt hàng";
+}
+
+<div class="alert alert-success mt-3">
+    <h2>Cảm ơn bạn, @Model.Name!</h2>
+    <p>Đơn hàng của bạn đã được ghi nhận thành công. Email xác nhận đã được gửi tới <strong>@Model.Email</strong>.</p>
+    <a asp-action="Index" class="btn btn-primary">Tiếp tục mua sắm</a>
+</div>
